@@ -1,0 +1,22 @@
+{"id": "e01", "question": "What is the capital of France?", "answer": "Paris", "min_tier": "small"}
+{"id": "e02", "question": "Define latency", "answer": "delay", "min_tier": "small"}
+{"id": "e03", "question": "List the days of the week", "answer": "Monday", "min_tier": "small"}
+{"id": "e04", "question": "Translate 'hello' to Spanish", "answer": "hola", "min_tier": "small"}
+{"id": "e05", "question": "Classify this ticket: my card was charged twice", "answer": "billing", "min_tier": "small"}
+{"id": "e06", "question": "Extract the date from: invoice dated 12 March 2025", "answer": "12 March 2025", "min_tier": "small"}
+{"id": "e07", "question": "Summarise: the service was down for two hours overnight", "answer": "outage", "min_tier": "small"}
+{"id": "e08", "question": "Is the sky blue? Yes or no", "answer": "yes", "min_tier": "small"}
+{"id": "e09", "question": "What is the meaning of idempotent?", "answer": "same result", "min_tier": "small"}
+{"id": "e10", "question": "Rewrite this politely: fix it now", "answer": "could you", "min_tier": "small"}
+{"id": "m01", "question": "Compare REST and GraphQL for a mobile client", "answer": "over-fetching", "min_tier": "medium"}
+{"id": "m02", "question": "Explain why connection pooling helps under load", "answer": "handshake", "min_tier": "medium"}
+{"id": "m03", "question": "What are the risks of caching authenticated responses?", "answer": "leak", "min_tier": "medium"}
+{"id": "m04", "question": "Implement a retry with exponential backoff and jitter", "answer": "jitter", "min_tier": "medium"}
+{"id": "m05", "question": "Explain the trade-offs of optimistic locking", "answer": "conflict", "min_tier": "medium"}
+{"id": "m06", "question": "Why does adding an index sometimes slow writes?", "answer": "write amplification", "min_tier": "medium"}
+{"id": "m07", "question": "Compare batch and streaming ingestion for freshness", "answer": "latency", "min_tier": "medium"}
+{"id": "h01", "question": "Debug this: our retry loop causes duplicate charges. Explain the root cause and design a fix step by step", "answer": "idempotency key", "min_tier": "large"}
+{"id": "h02", "question": "Design a multi-region failover strategy and walk me through the failure modes and their trade-offs", "answer": "split brain", "min_tier": "large"}
+{"id": "h03", "question": "Derive the probability of at least one collision among 23 people step by step and justify each assumption", "answer": "birthday", "min_tier": "large"}
+{"id": "h04", "question": "Explain why our p99 latency degrades under sustained load, diagnose the root cause, and compare three mitigations", "answer": "queueing", "min_tier": "large"}
+{"id": "h05", "question": "Refactor this for correctness and explain why the original is wrong: ```def avg(xs): return sum(xs)/len(xs)```", "answer": "empty", "min_tier": "large"}

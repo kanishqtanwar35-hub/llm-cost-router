@@ -1,0 +1,19 @@
+# The router, classifier, ledger and evaluation run with no API key and no
+# network. sentence-transformers is only needed for the semantic cache, and
+# there is a dependency-free fallback if it is absent.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+numpy>=1.26
+requests>=2.32
+pyyaml>=6.0
+python-box>=7.2
+
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+
+# Semantic cache. Optional — HashEmbedder is used if this is unavailable.
+sentence-transformers>=5.0
+
+pytest>=8.0
+httpx>=0.27

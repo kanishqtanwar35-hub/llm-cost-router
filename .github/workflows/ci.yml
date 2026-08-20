@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # sentence-transformers is stripped: the classifier, ledger, pipeline and
+      # evaluation all run without it, and the cache falls back to HashEmbedder.
+      # Pulling 2 GB of wheels to run a regex classifier would be absurd.
+      - name: Install (slim)
+        run: |
+          python -m pip install --upgrade pip
+          grep -v -E '^(sentence-transformers|--extra-index-url)' requirements.txt > slim.txt
+          pip install -r slim.txt
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Routing evaluation gate
+        # BOTH gates: minimum cost saving AND maximum quality drop. A saving
+        # that costs too much quality is not a saving.
+        run: python evaluate.py --no-cache
+
+      - name: Threshold sweep (informational)
+        continue-on-error: true
+        run: python evaluate.py --no-cache --sweep
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: artifacts/
+          if-no-files-found: ignore
+
+  security:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan for committed secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Audit dependencies
+        continue-on-error: true
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt --desc || true

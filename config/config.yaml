@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# Nothing here identifies an account. GEMINI_API_KEY and API_KEY come from the
+# environment. Model names are overridable via MODEL_SMALL / MODEL_MEDIUM /
+# MODEL_LARGE.
+# ---------------------------------------------------------------------------
+
+routing:
+  # What you are compared against. Every request is priced against what it
+  # WOULD have cost here — without that counterfactual there is no saving to
+  # report, only a bill.
+  baseline_tier: large
+
+  # Difficulty score thresholds. Nothing about these numbers is magic; they
+  # were chosen from `python evaluate.py --sweep`, which prints a real
+  # cost/quality point for each combination.
+  small_max: 0.0
+  medium_max: 4.0
+
+  # Retry a low-confidence answer one tier up. This is what makes a cheap
+  # classifier viable: it may be wrong in the cheap direction, because that is
+  # recoverable. Being wrong in the expensive direction just costs money.
+  allow_escalation: true
+
+cache:
+  # 0.93, not 0.80. A false hit is a WRONG answer delivered fast and cheap,
+  # with no signal that anything went wrong. A miss costs one model call.
+  # Those are not symmetric, so the threshold is not tuned as if they were.
+  threshold: 0.93
+  max_entries: 5000
+  ttl_s: null
+
+evaluation:
+  golden_file: evals/golden.jsonl
+  report_file: artifacts/eval_report.md
+  results_file: artifacts/eval_results.json
+  # BOTH gates. A saving that costs too much quality is not a saving.
+  min_cost_saving: 0.30
+  max_quality_drop: 0.10
